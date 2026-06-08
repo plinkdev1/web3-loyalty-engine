@@ -1,0 +1,65 @@
+{
+  "name": "@airpoints/sdk",
+  "version": "0.1.0",
+  "description": "Airpoints SDK - Core library for integrating Airpoints with partner applications",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "import": "./dist/react.mjs",
+      "require": "./dist/react.js",
+      "types": "./dist/react.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && tsc --module esnext --outDir dist --declaration --declarationMap",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "lint": "eslint src",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.95.3"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "peerDependenciesOptional": {
+    "react": true,
+    "react-dom": true
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "jest": "^29.5.0",
+    "typescript": "5.7.3"
+  },
+  "keywords": [
+    "airpoints",
+    "blockchain",
+    "rewards",
+    "web3",
+    "supabase"
+  ],
+  "author": "Airpoints Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/airpoints/sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/airpoints/sdk/issues"
+  },
+  "homepage": "https://github.com/airpoints/sdk#readme"
+}
