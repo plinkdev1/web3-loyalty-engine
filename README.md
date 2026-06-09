@@ -1,6 +1,6 @@
-﻿<div align="center">
+<div align="center">
 
-# AirPoints
+# Web3 Loyalty Engine
 
 **A Web3 loyalty and rewards engine**
 
