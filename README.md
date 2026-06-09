@@ -1,87 +1,173 @@
-﻿# Airpoints — Web3 Loyalty & Rewards Engine
+﻿<div align="center">
 
-![Sui](https://img.shields.io/badge/Sui-loyalty-6FBCF0) ![Next.js](https://img.shields.io/badge/Next.js-16-000000) ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6) ![LaaS](https://img.shields.io/badge/Loyalty-as--a--Service-673AB7) ![status](https://img.shields.io/badge/status-prototype-orange)
+# AirPoints
 
-> A Web3 loyalty and rewards infrastructure on Sui — cross-app point earning, tiered multipliers, staking boosts, and $ATLAS token conversion — packaged as a white-label "Loyalty-as-a-Service" platform that turns one-time interactions into persistent, on-chain value.
+**A Web3 loyalty and rewards engine**
 
-## The Atlas Ecosystem
+[![Web3](https://img.shields.io/badge/Web3-F16822)]()
+[![Next.js](https://img.shields.io/badge/Next.js-000?logo=next.js&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Status](https://img.shields.io/badge/status-MVP-orange)]()
 
-Airpoints is the **loyalty and rewards layer** of the Atlas ecosystem on Sui:
+*Earn, hold, and redeem loyalty points backed by on-chain rewards.*
 
-| Repository | Role |
-|---|---|
-| [atlas-website](https://github.com/plinkdev1/atlas-website) | Landing site & provider portal |
-| [atlas-app](https://github.com/plinkdev1/atlas-app) | dApp + Sui Move contracts |
-| **airpoints** (this repo) | Loyalty & rewards engine — the $ATLAS flywheel |
+</div>
 
-<p align="center"><img src="screenshots/01.png" width="760"/></p>
+---
 
-## Screens
+## What Is This?
 
-<p align="center">
-  <img src="screenshots/02.png" width="240"/>
-  <img src="screenshots/03.png" width="240"/>
-  <img src="screenshots/04.png" width="240"/>
-</p>
-<p align="center">
-  <img src="screenshots/05.png" width="240"/>
-  <img src="screenshots/06.png" width="240"/>
-  <img src="screenshots/07.png" width="240"/>
-</p>
-<p align="center">
-  <img src="screenshots/08.png" width="240"/>
-  <img src="screenshots/09.png" width="240"/>
-</p>
+AirPoints is a Web3 loyalty engine. Brands run campaigns and rewards; members earn and redeem points that can be backed by on-chain assets. A rules-and-tiers engine and a points ledger sit underneath.
 
-## What It Is
-
-A white-label loyalty protocol that any brand or app can plug into to reward users with points that carry real, on-chain value. Unlike event-based campaign tools, Airpoints is built as persistent infrastructure: points earn across apps, climb through tiers, multiply with staking, and convert into $ATLAS — creating a retention flywheel rather than one-off quests.
+---
 
 ## Features
 
-- **Points & tiers** — cross-app point earning with tiered multipliers and tier-progression logic.
-- **Staking boosts** — stake to amplify earning rates.
-- **Token conversion** — convert points into $ATLAS (the ecosystem flywheel).
-- **Quests** — daily quest rewards and multi-project quest campaigns, with Galxe integration.
-- **Redemption & marketplace** — redeem points; leaderboard and burn analytics.
-- **White-label** — partner-scoped points programs (Loyalty-as-a-Service).
-- **Referrals** — full referral system with rewards.
-- **Admin console** — RBAC roles (admin / partner / user), audit logging, and admin 2FA.
+| Feature | Description | Status |
+|---|---|:---:|
+| Member dashboard | Balance, tier, and activity | ✅ |
+| Earn & redeem | Collect and spend points | ✅ |
+| Tiers & rules | Configurable loyalty logic | 🚧 |
+| On-chain rewards | Token-backed redemptions | 🚧 |
+| Brand campaigns | Programs run by partners | 🚧 |
 
-## Backend & Data Model
+---
 
-The full backend schema ships with the repo — roughly 100 tables across `docs/sql-01-create-all-tables.sql` and the numbered migrations in `scripts/` (referrals, premium tiers, quests, Galxe, tier progression, token conversion, loyalty API, redemption, white-label points, staking, marketplace/leaderboard/burn analytics, audit logging, 2FA). Backend is Supabase (PostgreSQL) with row-level roles and a server-side privileged-admin check.
+## How It Works
 
-## Auth & Access
+```
+Brands ──▶ campaigns / rewards
+     │
+     ▼
+Members ──▶ earn & redeem points ──▶ on-chain rewards
+     │
+     ▼
+Loyalty engine (rules · tiers · ledger)
+```
 
-Multi-modal authentication: email, Sui wallet, and zkLogin, layered with role-based access control (admin / partner / user) and 2FA for admin actions.
+---
 
 ## Tech Stack
 
 | Layer | Technology |
-|---|---|
-| Framework | Next.js 16 (App Router) |
-| Language | TypeScript · React |
-| Backend | Supabase (PostgreSQL) |
-| Chain | Sui (wallet auth, zkLogin, $ATLAS) |
-| UI | shadcn/ui · Radix · Tailwind |
-| Charts | Recharts |
-| Auth | Supabase Auth · wallet · zkLogin · RBAC · 2FA |
+|-------|------------|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS, shadcn/ui |
+| Web3 | On-chain rewards layer |
+| Data | Points ledger |
 
-## Run It
+---
 
-```bash
-cp .env.example .env.local   # add your Supabase URL + anon key
-npm install --legacy-peer-deps
-npm run dev
+## Project Structure
+
+```
+airpoints-web3-loyalty-engine/
+.vscode/
+   settings.json
+app/
+   api/
+   auth/
+   globals.css
+   layout.tsx
+   page.tsx
+components/
+   ui/
+   admin-burn-perks.tsx
+   admin-conversion-stats.tsx
+   admin-gate.tsx
+   admin-leaderboard-sponsors.tsx
+   admin-loyalty-partners.tsx
+config/
+   sui-config.ts
+   wallet-connect.ts
+context/
+   auth-context.tsx
+docs/
+   ADMIN_VERIFICATION_AND_TIER_SWITCHER.md
+   Airpoints-Dashboard.md
+   ALL_EPICS_AND_TASKS.md
+   ASSET_REGISTRY.md
+   atlas-convert.md
+   ATLAS_CONVERT_BACKEND_COMPLETE.md
+hooks/
+   use-airpoints-master.ts
+   use-mobile.tsx
+   use-rls-verification.ts
+   use-toast.ts
+lib/
+   admin-2fa-middleware.ts
+   airpoints-client.ts
+   audit-logging.ts
+   auth-policies.ts
+   authed-fetch.ts
+   daily-rewards-service.ts
+packages/
+   sdk/
+providers/
+   reown-appkit-provider.tsx
+   sui-provider.tsx
+public/
+   images/
+   placeholder-logo.png
+   placeholder-logo.svg
+   placeholder-user.jpg
+   placeholder.jpg
+   placeholder.svg
+scripts/
+   001-referral-tables.sql
+   002-premium-tier-tables.sql
+   003-add-audit-details-column.sql
+   004-daily-quest-rewards-schema.sql
+   005-multi-project-quests-schema.sql
+   006-galxe-integration-schema.sql
+styles/
+   globals.css
+.env.example
+.gitignore
+BACKEND_REQUIREMENTS_SUMMARY.txt
+components.json
+jest.config.js
+next.config.mjs
+next-env.d.ts
+package.json
+package-lock.json
+pnpm-lock.yaml
+postcss.config.mjs
+README.md
+tailwind.config.ts
+tsconfig.json
 ```
 
-Then run the SQL in `docs/` and `scripts/` against your Supabase project to create the schema.
+---
 
-## Status
+## Screenshots
 
-Prototype. Front-end is functional; the backend runs on Supabase (the reference project schema is included in-repo). Not audited.
+<table>
+<tr><td width="50%"><img src="screenshots/01.png" width="100%" /></td><td width="50%"><img src="screenshots/02.png" width="100%" /></td></tr>
+<tr><td width="50%"><img src="screenshots/03.png" width="100%" /></td><td width="50%"><img src="screenshots/04.png" width="100%" /></td></tr>
+<tr><td width="50%"><img src="screenshots/05.png" width="100%" /></td><td width="50%"><img src="screenshots/06.png" width="100%" /></td></tr>
+<tr><td width="50%"><img src="screenshots/07.png" width="100%" /></td><td width="50%"><img src="screenshots/08.png" width="100%" /></td></tr>
+<tr><td width="50%"><img src="screenshots/09.png" width="100%" /></td></tr>
+</table>
 
-## Disclaimer
+---
 
-Prototype / portfolio artifact. Not financial software; not affiliated with Galxe or any referenced protocol.
+## Getting Started
+
+```bash
+npm install --legacy-peer-deps --ignore-scripts
+npx next dev
+```
+
+---
+
+## Notes
+
+Shared as a portfolio artifact demonstrating product and system design. Early prototype, not a finished product.
+
+<div align="center">
+
+MIT
+
+</div>
